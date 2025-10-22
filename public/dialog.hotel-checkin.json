@@ -1,0 +1,77 @@
+{
+    "schema": "convo-partner.dialog.v1",
+    "title": "Hotel Check-in",
+    "language": "en",
+    "roles": {
+      "tutor": "Front Desk Clerk",
+      "learner": "Guest"
+    },
+    "steps": [
+      {
+        "id": "greet_reservation",
+        "speaker": "tutor",
+        "line": "Good evening. Welcome to Bluebird Hotel. Do you have a reservation?",
+        "criteria": [
+          "yes",
+          "reservation",
+          "booked"
+        ],
+        "hint": "Try: 'Yes, I have a reservation under [your name].'"
+      },
+      {
+        "id": "name_id",
+        "speaker": "tutor",
+        "line": "Great. May I have your name and an ID, please?",
+        "criteria": [
+          "my name is",
+          "id"
+        ],
+        "hint": "Say your full name and mention your ID."
+      },
+      {
+        "id": "nights",
+        "speaker": "tutor",
+        "line": "Thank you. How many nights will you be staying?",
+        "criteria": [
+          "night",
+          "one",
+          "two",
+          "three"
+        ],
+        "hint": "For example: 'Two nights.'"
+      },
+      {
+        "id": "payment",
+        "speaker": "tutor",
+        "line": "Could I have a credit card for the payment and a deposit?",
+        "criteria": [
+          "credit card",
+          "here you are",
+          "sure"
+        ],
+        "hint": "Hand over your card: 'Here is my credit card.'"
+      },
+      {
+        "id": "info_keys",
+        "speaker": "tutor",
+        "line": "You're all set. Your room is 512. Breakfast is from 7 to 10 AM on the second floor. Do you have any questions?",
+        "criteria": [
+          "no",
+          "thank you",
+          "what time",
+          "where"
+        ],
+        "hint": "You can ask: 'What time is breakfast?' or say 'No, thank you.'"
+      },
+      {
+        "id": "closing",
+        "speaker": "tutor",
+        "line": "Enjoy your stay! If you need anything, dial 0 from your room phone.",
+        "criteria": [
+          "thank you",
+          "good night"
+        ],
+        "hint": "Reply politely, for example: 'Thank you. Good night.'"
+      }
+    ]
+  }

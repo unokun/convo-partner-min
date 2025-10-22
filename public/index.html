@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Convo Partner — Hotel Check-in</title>
+    <style>
+        :root {
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        }
+
+        body {
+            margin: 24px;
+        }
+
+        button {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: default;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, .04);
+            margin-top: 16px;
+        }
+
+        .mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .small {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        #log {
+            height: 180px;
+            overflow: auto;
+            white-space: pre-wrap;
+            background: #fafafa;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Convo Partner — Hotel Check-in</h1>
+    <p class="small">Click <b>Start</b>, allow microphone, and speak. The assistant will play the clerk; you are the
+        guest.</p>
+
+    <div class="row">
+        <button id="start">Start</button>
+        <button id="stop" disabled>Stop</button>
+        <input id="text" placeholder="Type instead of speaking..." size="40" />
+        <button id="send" disabled>Send</button>
+    </div>
+
+    <div class="card">
+        <div class="small">Target step</div>
+        <div id="target" class="mono"></div>
+    </div>
+
+    <div class="card">
+        <div class="small">Log</div>
+        <div id="log" class="mono"></div>
+    </div>
+
+    <audio id="remote" autoplay playsinline></audio>
+
+    <script src="./client.js" type="module"></script>
+</body>
+
+</html>
